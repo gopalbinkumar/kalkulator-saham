@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f172a">
+<title>Kalkulator Rata-Rata Saham</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    margin: 0;
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    color: white;
+    padding: 40px 20px;
+}
+
+.wrapper {
+    max-width: 480px;
+    margin: auto;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.section-title {
+    font-size: 14px;
+    font-weight: bold;
+    margin-top: 20px;
+    margin-bottom: 8px;
+    color: #38bdf8;
+}
+
+.divider {
+    border-top: 1px solid rgba(255,255,255,0.15);
+    margin: 20px 0;
+}
+
+label {
+    font-size: 13px;
+    display: block;
+    margin-top: 12px;
+    margin-bottom: 5px;
+}
+
+input[type="number"] {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    font-size: 14px;
+    background: rgba(255,255,255,0.08);
+    color: white;
+}
+
+input[type="number"]:focus {
+    outline: none;
+    background: rgba(255,255,255,0.15);
+}
+
+.result {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.2);
+}
+
+.result p {
+    margin: 8px 0;
+    font-size: 14px;
+}
+
+.result span {
+    font-weight: bold;
+    color: #22d3ee;
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 25px 15px;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="wrapper">
+
+<h2>Kalkulator Rata-Rata Saham</h2>
+
+<div class="section-title">First Purchase</div>
+
+<label>Jumlah Lot</label>
+<input type="number" id="lot1" oninput="calculate()">
+
+<label>Harga per Lembar</label>
+<input type="number" id="price1" oninput="calculate()">
+
+<div class="divider"></div>
+
+<div class="section-title">Second Purchase</div>
+
+<label>Jumlah Lot</label>
+<input type="number" id="lot2" oninput="calculate()">
+
+<label>Harga per Lembar</label>
+<input type="number" id="price2" oninput="calculate()">
+
+<div class="result">
+    <p>Total Lot: <span id="totalLot">0</span></p>
+    <p>Total Lembar: <span id="totalLembar">0</span></p>
+    <p>Total Pembelian (Amount): <span id="totalAmount">Rp 0</span></p>
+    <p>Harga Rata-Rata: <span id="averageResult">Rp 0</span></p>
+</div>
+
+</div>
+
+<script>
+function calculate() {
+
+    const lot1 = parseFloat(document.getElementById('lot1').value) || 0;
+    const price1 = parseFloat(document.getElementById('price1').value) || 0;
+
+    const lot2 = parseFloat(document.getElementById('lot2').value) || 0;
+    const price2 = parseFloat(document.getElementById('price2').value) || 0;
+
+    const lembar1 = lot1 * 100;
+    const lembar2 = lot2 * 100;
+
+    const totalLot = lot1 + lot2;
+    const totalLembar = lembar1 + lembar2;
+
+    const totalNilai = (lembar1 * price1) + (lembar2 * price2);
+
+    const average = totalLembar > 0 ? totalNilai / totalLembar : 0;
+
+    document.getElementById('totalLot').innerText = totalLot;
+    document.getElementById('totalLembar').innerText = totalLembar.toLocaleString('id-ID');
+    document.getElementById('totalAmount').innerText =
+        "Rp " + totalNilai.toLocaleString('id-ID', {maximumFractionDigits: 2});
+    document.getElementById('averageResult').innerText =
+        "Rp " + average.toLocaleString('id-ID', {maximumFractionDigits: 2});
+}
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js");
+}
+</script>
+</body>
+</html>
